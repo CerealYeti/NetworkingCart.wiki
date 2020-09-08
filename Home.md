@@ -3,7 +3,7 @@ Welcome to the NetworkingCart wiki!
 # **Factory Reset**
 For all the resets, the switches and routers will be accessed via the serial port on your computer and the CLI on the switch/router using a USB to RJ45 adapter. 
 ## No Password Switch Reset  
-Assuming that the switch is not password protected and you have access to it, once you have established the serial connection type the following:
+Assuming that the switch is not password protected and you have access to it, once you have established the serial connection type the following:  
 `switchName>enable`  
 `switchName#erase startup-config`  
 `switchName#del flash:vlan.dat`  
