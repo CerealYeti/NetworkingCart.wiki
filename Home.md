@@ -18,6 +18,8 @@ If the switch is password protected and you don't have access to it then do the 
 `Switch;boot`  
 You can then choose to enter the initial setup dialog, we didn't.
 
+[Here](https://supertechman.com.au/restore-cisco-2960-series-switch-to-factory-default/) is a guide to resetting the Cisco 2960 series switch which also works for the 3560 series.
+
 ## Router Reset
 Assuming that the router is not password protected and you have access to it, once you have established the serial connection type the following:  
 `routerName>enable`  
