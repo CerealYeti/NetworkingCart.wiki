@@ -27,7 +27,7 @@ Assuming that the router is not password protected and you have access to it, on
 `rotuerName#reload`  
 you can then choose to enter the initial setup dialog, we didn't. But we did use the autoinstall setup. 
 
-More info on reseting cisco routers acan be found [here](https://dcloud-cms.cisco.com/help/reset-router)
+More info on resseting cisco routers can be found [here](https://dcloud-cms.cisco.com/help/reset-router)
 
 # **The Network**
 
