@@ -11,13 +11,12 @@ Now that we have told the switch that the VLAN exists, we can now assign interfa
 
 Now that we have selected our range of interfaces, we can assign them to a VLAN:
 
-``enable(config-??)# switchport access vlan 100``
+``enable(config-if-range)# switchport access vlan 100``
 
 Configure the interface for vlan 510 (management)
-
-``int vlan 510``
-
-``ip address 10.254.253.243 255.255.255.248``
+`switch(config)#vlan 510`
+`switch(config)#int vlan 510`
+``switch(config)#ip address 10.254.253.243 255.255.255.248``
 
 We assign an ip address in the management VLAN because every networked device in the management VLAN needs to have a default gateway so that the device can be remotely managed through the VLAN.
 
