@@ -1,7 +1,8 @@
 # **Switch Configuration**
 To assign ports to a specific VLAN, the switch needs to believe there is a vlan that it can connect to. To do this you will configure the VLAN on the switch using the ``terminal configuration mode``.
-``config t
-vlan 100``
+
+``switch# config t``
+``switch# vlan 100``
 
 
 Then assign interfaces to the vlan
