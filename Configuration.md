@@ -9,14 +9,17 @@ Now that we have told the switch that the VLAN exists, we can now assign interfa
 
 ``switch(config)# int range fa0/1-10``
 
-Now that we have selected our range of interfaces, assign them to VLAN 100:
+Now that we have selected our range of interfaces, we can assign them to a VLAN:
 
-``switchport access vlan 100``
-
+``enable(config-??)# switchport access vlan 100``
 
 Configure the interface for vlan 510 (management)
-> int vlan 510
-> ip address 10.254.253.243 255.255.255.248
+
+``int vlan 510``
+
+``ip address 10.254.253.243 255.255.255.248``
+
+We assign an ip address in the management VLAN because every networked device in the management VLAN needs to have a default gateway so that the device can be remotely managed through the VLAN.
 
 Configure the trunking ports on Banana
 > int fa0/24
