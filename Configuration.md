@@ -3,16 +3,15 @@ To assign ports to a specific VLAN, the switch needs to believe there is a vlan 
 
 ``switch# config t``
 
-``switch# vlan 100``
+``switch(config)# vlan 100``
 
-Now that we have told the switch that the VLAN exists, we can now assign interfaces to that VLAN. Below is an example of assigning a range of interfaces to VLAN 100.
+Now that we have told the switch that the VLAN exists, we can now assign interfaces to that VLAN. Below is an example of assigning a range of interfaces to VLAN 100:
 
-* enter config mode for interfaces
+``switch(config)# int range fa0/1-10``
 
-``switch# int range fa0/1-10``
+Now that we have selected our range of interfaces, assign them to VLAN 100:
 
--assign access to the vlan
-> switchport access vlan 100
+``switchport access vlan 100``
 
 
 Configure the interface for vlan 510 (management)
