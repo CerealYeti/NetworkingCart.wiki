@@ -19,11 +19,16 @@ Configure the interface for vlan 510 (management)
 
 ``ip address 10.254.253.243 255.255.255.248``
 
-We assign an ip address in the management VLAN because every networked device in the management VLAN needs to have a default gateway so that the device can be remotely managed through the VLAN.
+We assign an ip address in the management VLAN because every networked device in the management VLAN needs to have a default gateway so that the device can be remotely managed through the management VLAN. This is the IP address that you would use to remotely configure the switches and routers if you enabled the ssh or telnet on the devices.
 
-Configure the trunking ports on Banana
-> int fa0/24
-> switchport trunk allowed vlan 100,200,510,530
+## **Trunking**
+Trunking allows us to send the traffic from mutliple VLANs across a single link, allowing us to cut down on the amount of hardware needed to communicate across the VLANs.
+
+To configure a trunking port on a switch
+
+``int fa0/24``
+
+``switchport trunk allowed vlan 100,200,510,530``
 
 
 Create the VLAN
