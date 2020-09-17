@@ -1,4 +1,5 @@
 # **Switch Configuration**
+
 ***!!!!!!MAKE SURE TO SAVE THE CONFIGURATION BY COPYING RUNNING CONFIG INTO STARTUP CONFIG!!!!!!***
 
 ## **Port Assignment**
@@ -13,11 +14,11 @@ It important to note that standard switches are a layer 2 network device and as 
 
 Now that we have told the switch that the VLAN exists, we can now assign interfaces to that VLAN. Below is an example of assigning a range of interfaces to VLAN 100:
 
->`switch(config)# int range fa0/1-10`
+>``switch(config)# int range fa0/1-10``
 
 Now that we have selected our range of interfaces, we can assign them to a VLAN:
 
->`enable(config-if-range)# switchport access vlan 100`
+>``enable(config-if-range)# switchport access vlan 100``
 
 Configure the interface for vlan 510 (management)
 
@@ -30,6 +31,7 @@ switch(config-if)#ip address 10.254.253.243 255.255.255.248
 We assign an ip address in the management VLAN because every networked device in the management VLAN needs to have a default gateway so that the device can be remotely managed through the management VLAN. This is the IP address that you would connect in order to remotely configure the switches and routers if you enabled the ssh or telnet on the devices. For this project, since the entire network is isolated and you will always have physical access to the switches and routers for configuration over the serial port, this VLAN technically isn't needed. This is a standard industry practice though and serves as an important security measure as it changes the default access point that is assigned on VLAN 1 on an factory default switch and router.
 
 ## **Trunking**
+
 Trunking allows us to send the traffic from multiple VLANs across a single link, allowing us to cut down on the amount of hardware needed to communicate across the VLANs. Cisco supports two different trunking protocols: *Inter-Switch Link (ISL)*, which was created by Cisco before the IEEE standard, *802.1Q* was completed. In most case, use the *802.1Q* protocol as some modern Cisco devices no longer even support *ISL*.
 
 Configuring a port for trunking is pretty straight forward:
@@ -46,7 +48,9 @@ switch(config-if)# switchport trunk allowed vlan 100,200,510,530
 The above command allows all traffic to and from the VLANs through the port.
 
 # **Router Configuration**
+
 ## **Managing the VLAN**
+
 First we will configure the router interface that will be used to configure all the sub-interfaces. First you will need to connect to the router and enter the *configuration terminal* to configure the f0/0 interface, or whatever interface you will be using to connect to the switch and assign an ip address to it.
 
 >```
@@ -72,6 +76,7 @@ router(config-if)# standby 0 priority 10
 ```
 
 ## **Enhanced Internetwork Gateway Routing Protocol (*EIGRP*)**
+
 *EIGRP* is Cisco's routing protocol which bridges the gap between classful and classless routing protocols. This pretty much means that it is a hybrid between a link-state and distance vector protocols.
 
 The big advantage to using *EIGRP* is that we no longer have to tell other routers and multi-layer switches who their neighbors are if the *RIP* protocol is used. We also don't have to enable *RIP* on the ports that communicate to those neighbors. We can just turn it on and *EIGRP* will handle building and updating the network topology for us.
