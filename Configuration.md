@@ -5,7 +5,7 @@
 ## **Port Assignment**
 To assign ports to a specific VLAN, the switch needs to believe there is a vlan that it can connect to. To do this you will configure the VLAN on the switch using the ``terminal configuration mode``:
 
->```
+```
 switch# config t
 switch(config)# vlan 100
 ```
@@ -14,15 +14,15 @@ It important to note that standard switches are a layer 2 network device and as 
 
 Now that we have told the switch that the VLAN exists, we can now assign interfaces to that VLAN. Below is an example of assigning a range of interfaces to VLAN 100:
 
->``switch(config)# int range fa0/1-10``
+``switch(config)# int range fa0/1-10``
 
 Now that we have selected our range of interfaces, we can assign them to a VLAN:
 
->``enable(config-if-range)# switchport access vlan 100``
+``enable(config-if-range)# switchport access vlan 100``
 
 Configure the interface for vlan 510 (management)
 
->```
+```
 switch(config)#vlan 510
 switch(config-vlan)#int vlan 510
 switch(config-if)#ip address 10.254.253.243 255.255.255.248
@@ -40,7 +40,7 @@ Configuring a port for trunking is pretty straight forward:
 2. choose the interface port to configure 
 3. assign trunk access to all the VLANs you want to connect to:
 
->```
+```
 switch(config)# int fa0/24 
 switch(config-if)# switchport trunk allowed vlan 100,200,510,530
 ```
@@ -53,7 +53,7 @@ The above command allows all traffic to and from the VLANs through the port.
 
 First we will configure the router interface that will be used to configure all the sub-interfaces. First you will need to connect to the router and enter the *configuration terminal* to configure the f0/0 interface, or whatever interface you will be using to connect to the switch and assign an ip address to it.
 
->```
+```
 router(config)# int f0/0
 router(config-if)# ip add 192.168.99.1 255.255.255.252
 ```
@@ -67,7 +67,7 @@ Configuring the sub-interface allows us to assign a subnet to the specified VLAN
 3. Assign an ip address in the VLAN, **whatever manages the vlan needs to have an address that serves as a default gateway in the vlan**
 4. (Extra) Standby will serve as a backup route for the VLAN, this is not necessary, if you configure standby, make sure to add the same Standby configuration with a lower priority to another router that can access the same VLAN.
 
->```
+```
 router(config)# int f0/0.100
 router(config-if)# encapsulation dot1Q 100
 router(config-if)# ip add 10.254.252.225 255.255.255.224 
@@ -87,7 +87,7 @@ To enable *EIGRP* on the router:
 2. Tell the router what type of IP's are used in the network, ipv4 or ipv6, as well as assigning an autonomous-system number. (*This system number also needs to be consistent across devices*)
 3. Tell the router what Network IP's it should look for while *EIGRP* is setting up, *you can add multiple network by executing the network command multiple times*
 
-> ```
+```
 router(config)# router eigrp isoNet
 router(config-router)# address-family ipv4 autonomous-system 666
 router(config-router-if)# network 10.0.0.0
@@ -95,7 +95,7 @@ router(config-router-if)# network 10.0.0.0
 
 Next is to configure the link between our two routers. This can be done by assigning the ports that are connected to each other an ip with a submask of 30. In the expample below we used the subnet of 10.254.253.253/30
 
->```
+```
 router(config)# int f0/1
 router(config-if)# ip address 12.254.253.254 255.255.255.252
 ```
