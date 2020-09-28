@@ -79,7 +79,21 @@ router(config-if)# standby 0 priority 10
 
 *EIGRP* is Cisco's routing protocol which bridges the gap between classful and classless routing protocols. This pretty much means that it is a hybrid between a link-state and distance vector protocols.
 
-The big advantage to using *EIGRP* is that we no longer have to tell other routers and multi-layer switches who their neighbors are if the *RIP* protocol is used. We also don't have to enable *RIP* on the ports that communicate to those neighbors. We can just turn it on and *EIGRP* will handle building and updating the network topology for us.
+The big advantage to using *EIGRP* is that we no longer have to tell other routers and multi-layer switches who their neighbors are, unlike when the *RIP* protocol is used. We also don't have to enable *RIP* on the ports that communicate to those neighbors. We can just turn it on and *EIGRP* will handle building and updating the network topology for us.  
+
+*EIGRP* route discovery:  
+First the router needs to discover its neighbors. Routers using *EIGRP* are only aware of their directly connected neighbors. A hello message is sent out to each of these neighbors and if the message is acknowledged with an ack message then that router is added to the routers neighbor list. A hello message is sent to all neighbors every 5 seconds (on fast bandwidth networks) and they are given 3 times that amount of time to respond, in this case 15 seconds. If the neighbor doesn't respond the neighbor router is assumed to be down. The message is sent out on the multicast address??? 
+Second the router needs to discover the best routes to different subnets. Once neighbors are established they each send out their best routes and metrics to the subnets they linked to to all of their neighboring routers. Each router will then compare the different routes and metrics it has received from each neighbor and the best one will be added to the routers routing table.  
+
+*EIGRP* requirements for neighborship:  
+1)same autonomous system (as)  
+2)same subnet  
+3)same K values  
+4)authentication (if it is being used)  
+
+If a link from a router to a subnet is working it is called "passive".  
+If a link from a router to a subnet is NOT working it is called "active".  
+
 
 To enable *EIGRP* on the router:
 
