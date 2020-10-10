@@ -42,7 +42,7 @@ Configuring a port for trunking is pretty straight forward:
 
 ```
 switch(config)# int fa0/24 
-switch(config-if)# switchport trunk allowed vlan 100,200,510,530
+switch(config-if)# switchport mode trunk
 ```
 
 The above command allows all traffic to and from the VLANs through the port.
@@ -51,14 +51,12 @@ The above command allows all traffic to and from the VLANs through the port.
 
 ## **Managing the VLAN**
 
-First we will configure the router interface that will be used to configure all the sub-interfaces. First you will need to connect to the router and enter the *configuration terminal* to configure the f0/0 interface, or whatever interface you will be using to connect to the switch and assign an ip address to it.
+First we will configure the router interface that will be used to configure all the sub-interfaces. First you will need to connect to the router and enter the *configuration terminal* to configure the f0/0 interface, or whatever interface you will be using to connect to the switch and tell it to never shutdown.
 
 ```
 router(config)# int f0/0
-router(config-if)# ip add 192.168.99.1 255.255.255.252
+router(config-if)# no shutdown
 ```
-
-In the example above, the ip address of 192.168.99.1 is a commonly used default gateway address for class B networks. The subnet mask only allows for two addresses to exist in the subnet.
 
 Configuring the sub-interface allows us to assign a subnet to the specified VLAN
 
@@ -71,8 +69,6 @@ Configuring the sub-interface allows us to assign a subnet to the specified VLAN
 router(config)# int f0/0.100
 router(config-if)# encapsulation dot1Q 100
 router(config-if)# ip add 10.254.252.225 255.255.255.224 
-router(config-if)# standby 0 ip 10.254.252.227
-router(config-if)# standby 0 priority 10
 ```
 
 ## **Enhanced Internetwork Gateway Routing Protocol (*EIGRP*)**
@@ -102,8 +98,7 @@ To enable *EIGRP* on the router:
 3. Tell the router what Network IP's it should look for while *EIGRP* is setting up, *you can add multiple network by executing the network command multiple times*
 
 ```
-router(config)# router eigrp isoNet
-router(config-router)# address-family ipv4 autonomous-system 666
+router(config)# router eigrp 1
 router(config-router-if)# network 10.0.0.0
 ```
 
