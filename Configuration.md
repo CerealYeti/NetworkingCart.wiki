@@ -28,7 +28,7 @@ switch(config-vlan)#int vlan 510
 switch(config-if)#ip address 10.254.253.243 255.255.255.248
 ```
 
-We assign an ip address in the management VLAN because every networked device in the management VLAN needs to have a default gateway so that the device can be remotely managed through the management VLAN. This is the IP address that you would connect in order to remotely configure the switches and routers if you enabled the ssh or telnet on the devices. For this project, since the entire network is isolated and you will always have physical access to the switches and routers for configuration over the serial port, this VLAN technically isn't needed. This is a standard industry practice though and serves as an important security measure as it changes the default access point that is assigned on VLAN 1 on an factory default switch and router.
+We assign an ip address in the management VLAN so that we can later remotely connect to the device using this ip address using a protocol such as ssh or telnet. This would only be possible if you enabled and configured ssh and telnet on the device. For this project, since the entire network is isolated and you will always have physical access to the switches and routers for configuration over the serial port, this VLAN technically isn't needed. This is a standard industry practice though and serves as an important security measure as it changes the default access point that is assigned on VLAN 1 on an factory default switch and router.
 
 ## **Trunking**
 
@@ -109,4 +109,5 @@ router(config)# int f0/1
 router(config-if)# ip address 12.254.253.254 255.255.255.252
 ```
 
-
+## ** Layer 3 Switches ** ##
+When configuring layer 3 switches, the best way to think about it is probably as a cross between configuring a switch and a router. First go through and assign the switchports to specific vlans as we did above. Next we need to configure.......
