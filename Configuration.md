@@ -112,7 +112,18 @@ router(config-if)# ip address 10.254.253.254 255.255.255.252
 
 ## **Layer 3 Switches** ##
 When configuring layer 3 switches, the best way to think about it is probably as a cross between configuring a switch and a router. First go through and assign the switchports to specific vlans as we did above.  
-GEODUCK port 23 configuration   
+Next, configure GEODUCKs port 23 to be a routing port instead of a switchport and then assign it an IP in VLAN 530.  
+```
+switch(config-if)# no switchport
+swithch(config-if)# ip address 10.254.253.235 255.255.255.24  
+```   
 BANANA port 22 configuration  
-enable trunking on switchport 24 on GEODUCK and switchport 22 on LEOPARD  
-Static routing through the two layer 2 domains  
+
+Enable trunking on switchport 24 on GEODUCK and switchport 22 on LEOPARD as down before in the trunking section. 
+   
+Unfortunately, without an expensive license GEODUCK cannot fully act a router, but only as a stub. This means that it cannot use eigrp to route traffic over layer 3. So we needed to program static routes from each VLAN on one layer 2 domain to each VLAN on the other layer 2 domain. i.e. VLAN 100 and 200 each need a static route to VLAN 300 and 400.  
+which things need to be turned on/off in order for static routing to work????????????????
+```
+GEODUCk(config)# router eigrp 1
+GEODUCK(config-router)# redistribute static
+```  
