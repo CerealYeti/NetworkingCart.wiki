@@ -70,7 +70,7 @@ router(config)# int f0/0.100
 router(config-if)# encapsulation dot1Q 100
 router(config-if)# ip add 10.254.252.225 255.255.255.224 
 ```  
-Need to assign router an IP in management vlan????????????????????  
+This needs to be done for every VLAN that the router needs direct access to. e.g. BUTTER needs to have an interface and an IP assigned in VLANs 100, 510, and 530. So interface f0/0.510 and f0/0.530 would also be configured, each with an IP in the subnet of the respective VLAN.   
 
 ## **Enhanced Internetwork Gateway Routing Protocol (*EIGRP*)**
 
