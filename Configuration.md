@@ -122,7 +122,6 @@ BANANA port 22 configuration
 Enable trunking on switchport 24 on GEODUCK and switchport 22 on LEOPARD as down before in the trunking section. 
    
 Unfortunately, without an expensive license GEODUCK cannot fully act a router, but only as a stub. This means that it cannot use eigrp to route traffic over layer 3. So we needed to program static routes from each VLAN on one layer 2 domain to each VLAN on the other layer 2 domain. i.e. VLAN 100 and 200 each need a static route to VLAN 300 and 400.  
-which things need to be turned on/off in order for static routing to work????????????????
 ```
 GEODUCk(config)# router eigrp 1
 GEODUCK(config-router)# redistribute static
