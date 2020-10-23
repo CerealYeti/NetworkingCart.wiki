@@ -34,7 +34,7 @@ We assign an ip address in the management VLAN so that we can later remotely con
 
 Trunking allows us to send the traffic from multiple VLANs across a single link, allowing us to cut down on the amount of hardware needed to communicate across the VLANs. Cisco supports two different trunking protocols: *Inter-Switch Link (ISL)*, which was created by Cisco before the IEEE standard, *802.1Q* was completed. In most case, use the *802.1Q* protocol as some modern Cisco devices no longer even support *ISL*.
 
-Configuring a port for trunking is pretty straight forward:
+Configuring a port for trunking is pretty straight forward; e.g. the trunk between router BUTTER and switch BANANA
 
 1. enter *terminal configuration*
 2. choose the interface port to configure 
@@ -69,7 +69,8 @@ Configuring the sub-interface allows us to assign a subnet to the specified VLAN
 router(config)# int f0/0.100
 router(config-if)# encapsulation dot1Q 100
 router(config-if)# ip add 10.254.252.225 255.255.255.224 
-```
+```  
+Need to assign router an IP in management vlan????????????????????  
 
 ## **Enhanced Internetwork Gateway Routing Protocol (*EIGRP*)**
 
@@ -106,8 +107,11 @@ Next is to configure the link between our two routers. This can be done by assig
 
 ```
 router(config)# int f0/1
-router(config-if)# ip address 12.254.253.254 255.255.255.252
+router(config-if)# ip address 10.254.253.254 255.255.255.252
 ```
 
 ## **Layer 3 Switches** ##
-When configuring layer 3 switches, the best way to think about it is probably as a cross between configuring a switch and a router. First go through and assign the switchports to specific vlans as we did above. 
+When configuring layer 3 switches, the best way to think about it is probably as a cross between configuring a switch and a router. First go through and assign the switchports to specific vlans as we did above.  
+GEODUCK port 23 configuration   
+BANANA port 22 configuration  
+Static routing through the two layer 2 domains  
