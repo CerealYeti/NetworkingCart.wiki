@@ -110,4 +110,4 @@ router(config-if)# ip address 12.254.253.254 255.255.255.252
 ```
 
 ## **Layer 3 Switches** ##
-When configuring layer 3 switches, the best way to think about it is probably as a cross between configuring a switch and a router. First go through and assign the switchports to specific vlans as we did above. Next we need to configure.......
+When configuring layer 3 switches, the best way to think about it is probably as a cross between configuring a switch and a router. First go through and assign the switchports to specific vlans as we did above. 
