@@ -114,4 +114,5 @@ router(config-if)# ip address 10.254.253.254 255.255.255.252
 When configuring layer 3 switches, the best way to think about it is probably as a cross between configuring a switch and a router. First go through and assign the switchports to specific vlans as we did above.  
 GEODUCK port 23 configuration   
 BANANA port 22 configuration  
+enable trunking on switchport 24 on GEODUCK and switchport 22 on LEOPARD  
 Static routing through the two layer 2 domains  
