@@ -28,6 +28,7 @@ An easier (and quite a bit more efficient) way of configuring the switches and r
 	- **These errors occur because the network hardware is using different protocols than the defaults used by ssh on most modern machines so you are telling your ssh connection to use non-standard key exchange algorithms and encryption methods**
 
 **Exmaple of Connecting to Banana from VLAN100** 
+
 ```ssh -oKexAlgorithms=+diffie-hellman-group1-sha1 -c aes128-cbc admin@10.254.253.243```
 
 ## **Port Assignment**
