@@ -10,6 +10,26 @@ GEODUCK is a layer 3 switch that does manage an VLAN, but it is used to bridge t
 
 ***!!!!!!MAKE SURE TO SAVE THE CONFIGURATION BY COPYING RUNNING CONFIG INTO STARTUP CONFIG!!!!!!***
 
+## **Connect to the Console**
+*****The password to all of the boxes to access enable mode is: clam_chowder*****
+
+There are two primary ways that have been configured to access the configuration console. One is a serial line connection using the USB-to-RJ45 cable. To connect to the boxes to start configuring the hardware devices using a serial connection follow the steps below:
+1. Connect the USB to the computer that will connect to the box.
+2. Attach the RJ-45 side to the serial connection port on the switch or router
+	- The Serial Port on the Switches are located on the front left side of the box behind the ethernet ports behind the door of the cart. 
+	- The Serieal Port on the routers are located on the back side of the router next to the ethernet connections. The port is labeled Console with a light blue background.
+3. Use software that supports serial connections. [Putty](https://www.putty.org/) is recommended since you won't run into screen drawing issues but you can use a utility such as screen to make the serial connection.
+
+An easier (and quite a bit more efficient) way of configuring the switches and routers is to connect using ssh. This way you can configure all the switches and routers on one Layer 2 Domain from a single connection inside a VLAN. If you are unsure of how to connect directly to a VLAN you can look [[here|Home]]. To connect to a switch or router via ssh, use the directions below:
+1. Determine the switch's or router's ip address. You can use the default gateway for the router, but it is recommended to use the ip address of the device in the Management VLAN. This ip is also the ip located inside the box of the router or switch in the [network diagram](files/Draft_Design.pdf). 
+2. Open an ssh connection to the ip using the user ```admin``` with the password ```clam_chowder```. If you get an error, check below before going to google.
+	- If you get an error message like ```Unable to negotiate with <some ip address> port 22: no matching key exchange method found. Their offer: diffie-hellman-group1-sha1```. The solution to this is to add the flag ```-oKexAlgorithms=+diffie-hellman-group1-sha1``` to your ssh connection.
+	- If you get an error message like ```Unable to negotiate with <some ip address> port 22: no matching cipher found. Their offer: aes128-cbc,3des-cbc,aes192-cbc,aes256-cbc```. The solution is to add the flag ```-c <one of their offers>```
+	- **These errors occur because the network hardware is using different protocols than the defaults used by ssh on most modern machines so you are telling your ssh connection to use non-standard key exchange algorithms and encryption methods**
+
+**Exmaple of Connecting to Banana from VLAN100** 
+```ssh -oKexAlgorithms=+diffie-hellman-group1-sha1 -c aes128-cbc admin@10.254.253.243```
+
 ## **Port Assignment**
 To assign ports to a specific VLAN, the switch needs to believe there is a vlan that it can connect to. To do this you will configure the VLAN on the switch using the ``terminal configuration mode``:
 
