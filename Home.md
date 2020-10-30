@@ -6,7 +6,7 @@ A map of the networking cart can be found [here](files/Draft_Design.pdf "Network
 make sure wifi is turned off when using network!!!!!
 
 ### **Static Ip Assignment**
-To connect to the cart when DCHP is not running we need to assign each machine a static ip address. To keep track of ip's if multiple machines are connected it is recommended to use [this](files/Network_Documentation.pdf) document.
+To connect to the cart, we need to assign each machine that connects a static ip address. To keep track of ip's if multiple machines are connected it is recommended to use [this](files/Network_Documentation.pdf) document.
 
 You will first need to determine a valid ip address in the VLAN ip range. To determine this look at the ip ranges of the VLANs look at the network diagram [here](files/Draft_Design.pdf). The default gateway for the VLAN will always be the first address in the range so if you have a network at ```10.254.252.224/27```, the default gateway will be ```10.254.252.225```. You can also use something like [IpCalc](http://www.http://jodies.de/ipcalc) if you are unsure what ip's are in the range and what the subnet mask is.
 
