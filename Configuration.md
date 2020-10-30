@@ -146,17 +146,30 @@ Next is to configure the link between our two routers. This can be done by assig
 ```
 
 ## **Layer 3 Switches** ##
-When configuring layer 3 switches, the best way to think about it is probably as a cross between configuring a switch and a router. First go through and assign the switchports to specific vlans as we did above.  
+When configuring layer 3 switches, the best way to think about it is probably as a cross between configuring a switch and a router. First go through and assign the switchports to specific vlans as we did [above](#Port-Assingment).  
 Next, configure GEODUCKs port 23 to be a routing port instead of a switchport and then assign it an IP in VLAN 530.  
 ```
 	switch(config-if)# no switchport
 	swithch(config-if)# ip address 10.254.253.235 255.255.255.24  
-```   
+```
 BANANA port 22 configuration  
 
-Enable trunking on switchport 24 on GEODUCK and switchport 22 on LEOPARD as down before in the trunking section. 
+Enable trunking on switchport 24 on GEODUCK and switchport 22 on LEOPARD as before in the [trunking section](#Trunking). 
    
-Unfortunately, without an expensive license GEODUCK cannot fully act a router, but only as a stub. This means that it cannot use eigrp to route traffic over layer 3. So we needed to program static routes from each VLAN on one layer 2 domain to each VLAN on the other layer 2 domain. i.e. VLAN 100 and 200 each need a static route to VLAN 300 and 400.  
+Unfortunately, without an expensive license GEODUCK cannot fully act a router, but only as a [stub router](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/15-mt/ire-15-mt-book/ire-eigrp-stub-rtg.html). This means that it cannot use eigrp to route traffic over layer 3 automatically. So we needed to program static routes from each VLAN on one layer 2 domain to each VLAN on the other layer 2 domain. i.e. VLAN 100 and 200 each need a static route to VLAN 300 and 400. 
+
+```
+	router(config)# ip route <network address of vlan> <subnet mask of network> <address of first hop>
+```
+
+**Example of Static route from VLAN100 on Butter to VLAN300 on Razor**
+```
+	router(config)# ip route 10.254.252.160 255.255.255.224 10.254.253.235
+```
+In this case the ip address `10.254.253.235`, this is the ip address of Geoduck in the Routing VLAN 530, which is the first hop that needs to be made to reach VLAN 300. 
+
+Then we need to tell Geoduck to redistribute static routes.
+
 ```
 	GEODUCk(config)# router eigrp 1
 	GEODUCK(config-router)# redistribute static
