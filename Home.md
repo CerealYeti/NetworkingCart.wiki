@@ -1,6 +1,5 @@
-Welcome to the NetworkingCart wiki!
+# ***Welcome to the NetworkingCart wiki! ***
 
-<<<<<<< HEAD
 # **The Network**
 A map of the networking cart can be found [here](files/Draft_Design.pdf "Network Design")
 =======
@@ -16,7 +15,7 @@ As mentioned above, only one router is necessary to manage traffic between two V
 The connection between BANANA and BUTTER and between BANANA and HORSE also needs to be configured so that traffic can travel between them. Switchport 23 is physically wired to connect to HORSE and switchport 24 is likewise connected to BUTTER, the only extra configuration they need is to have trunking allowed on them (see [trunking protocol configuration](https://github.com/CerealYeti/NetworkingCart/wiki/Configuration#trunking) for more info). Now traffic can flow between the routers and the switch.  
 If two hosts are talking in the same VLAN then traffic doesn't go beyond the layer 2 domain and the switch can handle the traffic by itself. If a host in VLAN 100 wants to communicate to a host in VLAN 200 then BANANA will send the traffic over the trunk to BUTTER, BUTTER can see that the IP address is in a network managed by HORSE, so it will route the message to HORSE, and HORSE will then send the message over the trunk back to BANANA so it can broadcast the message in VLAN 200. The layer 2 domain on the right hand side of the network is configured the same.  
 GEODUCK is a layer 3 switch that does not manage a VLAN, but it is used to bridge the two layer 2 domains by configuring port 23 on GEODUCK as a routing port that has an IP in VLAN 530 (see [layer 3 switch configuration](https://github.com/CerealYeti/NetworkingCart/wiki/Configuration#layer-3-switches) for more info).
->>>>>>> 966f1625acbf82e20e367f36e5b1aa931621ddd5
+
 
 # **How to Connect**  
 make sure wifi is turned off when using network!!!!!
