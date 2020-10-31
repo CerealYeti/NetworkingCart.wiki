@@ -200,3 +200,25 @@ The last step to setup ssh is to configure the [vty](https://ipwithease.com/what
 	switch/router(config-line)# login local
 ```
 
+## **SPAN cofiguration**
+To setup a span on a specific switchport there are to simple steps to follow in configuration mode on the switch:
+
+1. Tell the switch what sources you want the span to monitor, these can be vlan's or interface devices.
+
+```
+	switch(config)# monitor session <number> source vlan <vlan id>
+	switch(config)# monitor session <number> source interface <interface id>
+```
+2. Tell the switch the destination to send all of the mirrored data to.
+```
+	switch(config)# monitor session <number> desitnation interface <interface id>
+```
+
+**Example of SPAN for VLAN 100 and 200 on Banana**
+```
+	switch(config)# monitor session 1 source vlan 100
+	switch(config)# monitor session 1 source vlan 200
+	switch(config)# montior session 1 destination interface fa0/21
+```
+
+To read more about SPAN on Cisco you can read more [here](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/swspan.html)

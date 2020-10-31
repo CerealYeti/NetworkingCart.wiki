@@ -2,6 +2,7 @@ Welcome to the NetworkingCart wiki!
 
 # **The Network**
 A map of the networking cart can be found [here](files/Draft_Design.pdf "Network Design")
+
 # **How to Connect**  
 make sure wifi is turned off when using network!!!!!
 
@@ -15,3 +16,6 @@ Now to connect to the cart. Go into the network settings of whatever machine you
 For Windows, this would be ```Control Panel->Network and Sharing Center->Change Adapter Settings```, then right clicking the appropriate device and selecting ```Properties->IPv4```. Here you can now assign yourself a static ip, subnet mask, and default gateway for the VLAN.
 
 For Linux, every distribution is a little different because they use different network managers, but the principle remains the same. Go into network settings, edit the correct device and assign yourself a static ip.
+
+# **Veiwing Packet Captures on a SPAN Port**
+To view packets that are mirrored on the SPAN port on one of the switches you will need a packet capturing software. [Wireshark](https://www.wireshark.org/) has been tested on all of the SPAN ports and is known to work. Now all you need to do is connect an ethernet cable to the correct switchport on networking cart that corresponds to the SPAN port on the [Netowrk Diagram](files/Draft_Design.pdf). Then you can just run your packet capture software on the correct corresponding ethernet device on your computer and you should see all of the traffic that the SPAN has been configured to mirror.
