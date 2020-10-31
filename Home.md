@@ -3,6 +3,7 @@ Welcome to the NetworkingCart wiki!
 # **The Network**  
 The configuration of this network entailed the configuration of two layer 2 domains that can talk over layer 3. Each layer 2 domain is configured to be a router on a stick with an extra router. For a better understanding of the router on stick design and purpose look at the routers and switches chapter of a CCNA guide textbook, that's what we did. The extra router is there so that a tap can be set up between the two routers to watch traffic, but we didn't have the equipment to set that up. The following will be a brief discussion of the network and why it is configured the way it is.  
 
+###Important note on the network map!!!
 The drawing of the network map isn't quite accurate. The network's netmask is labeled incorrectly, it has 10.255.252.0/23 when it should be 10.254.252.0/23. Also VLAN 400's netmask is labeled incorrectly, it has 10.254.252.128/29, it should be 10.254.252.128/27. 
 
  ![Network Diagram](files/Draft_Design-1.png)
@@ -10,7 +11,7 @@ The layer 2 domain on the right hand side of the map, consists of the switch BAN
 As mentioned above, only one router is necessary to manage traffic between two VLANs, but this particular network has two. Each router needs to be assigned an IP in the VLAN that it manages as well as in the routing VLAN and the management VLAN. Each of these IPs will be a default gateway into that VLAN via that router, e.g. BUTTER needs an IP assigned in VLAN 100, 510, and 520 and HORSE an IP in VLANs 200, 510, and 530.  
 The connection between BANANA and BUTTER and between BANANA and HORSE also needs to be configured so that traffic can travel between them. Switchport 23 is physically wired to connect to HORSE and switchport 24 is likewise connected to BUTTER, the only extra configuration they need is to have trunking allowed on them (see [trunking protocol configuration](https://github.com/CerealYeti/NetworkingCart/wiki/Configuration#trunking)). Now traffic can flow between the routers and the switch.  
 If two hosts are talking in the same VLAN then traffic doesn't go beyond the layer 2 domain and the switch can handle the traffic by itself. If a host in VLAN 100 wants to communicate to a host in VLAN 200 then BANANA will send the traffic over the trunk to BUTTER, BUTTER can see that the IP address is in a network managed by HORSE, so it will route the message to HORSE, and HORSE will then send the message over the trunk back to BANANA so it can broadcast the message in VLAN 200. The layer 2 domain on the right hand side of the network is configured the same.  
-GEODUCK is a layer 3 switch that does not manage a VLAN, but it is used to bridge the two layer 2 domains by configuring port 23 on GEODUCK as a routing port that has an IP in VLAN 530 (see [layer 3 switch configuration](https://github.com/CerealYeti/NetworkingCart/wiki/Configuration#layer-3-switches)for more info).
+GEODUCK is a layer 3 switch that does not manage a VLAN, but it is used to bridge the two layer 2 domains by configuring port 23 on GEODUCK as a routing port that has an IP in VLAN 530 (see [layer 3 switch configuration](https://github.com/CerealYeti/NetworkingCart/wiki/Configuration#layer-3-switches) for more info).
 
 # **How to Connect**  
 make sure wifi is turned off when using network!!!!!
