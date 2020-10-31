@@ -1,9 +1,12 @@
 # ***Welcome to the NetworkingCart wiki!***
 
+***
+
 # **The Network**
 A pdf map of the networking cart can be found [here](files/Draft_Design.pdf "Network Design")
 
-======
+***
+
 # **The Network**  
 The configuration of this network entailed the configuration of two layer 2 domains that can talk over layer 3. Each layer 2 domain is configured to be a router on a stick with an extra router. For a better understanding of the router on stick design and purpose look at the routers and switches chapter of a CCNA guide textbook, that's what we did. The extra router is there so that a tap can be set up between the two routers to watch traffic, but we didn't have the equipment to set that up. The following will be a brief discussion of the network and why it is configured the way it is.  
 
