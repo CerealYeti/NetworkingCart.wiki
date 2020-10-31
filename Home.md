@@ -1,4 +1,4 @@
-# ***Welcome to the NetworkingCart wiki! ***
+# ***Welcome to the NetworkingCart wiki!***
 
 # **The Network**
 A map of the networking cart can be found [here](files/Draft_Design.pdf "Network Design")
