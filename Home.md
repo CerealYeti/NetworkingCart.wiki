@@ -3,7 +3,7 @@ Welcome to the NetworkingCart wiki!
 # **The Network**  
 The configuration of this network entailed the configuration of two layer 2 domains that can talk over layer 3. Each layer 2 domain is configured to be a router on a stick with an extra router. For a better understanding of the router on stick design and purpose look at the routers and switches chapter of a CCNA guide textbook, that's what we did. The extra router is there so that a tap can be set up between the two routers to watch traffic, but we didn't have the equipment to set that up. The following will be a brief discussion of the network and why it is configured the way it is.  
 
-###Important note on the network map!!!
+### **Important note on the network map!!!**
 The drawing of the network map isn't quite accurate. The network's netmask is labeled incorrectly, it has 10.255.252.0/23 when it should be 10.254.252.0/23. Also VLAN 400's netmask is labeled incorrectly, it has 10.254.252.128/29, it should be 10.254.252.128/27. 
 
  ![Network Diagram](files/Draft_Design-1.png)
