@@ -18,7 +18,8 @@ GEODUCK is a layer 3 switch that does not manage a VLAN, but it is used to bridg
 
 
 # **How to Connect**  
-make sure wifi is turned off when using network!!!!!
+***!!!make sure wifi is turned off when using network!!!***
+This will ensure that your requests are being sent through the correct interface when connected to the cart. If it is not turned off you will have to specify the device that you want specific commands to operate on otherwise it will probably default to the wireless device since it is actually connected to the internet.
 
 ### **Static Ip Assignment**
 To connect to the cart, we need to assign each machine that connects a static ip address. To keep track of ip's if multiple machines are connected it is recommended to use [this](files/Network_Documentation.pdf) document.
